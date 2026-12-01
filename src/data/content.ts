@@ -4,7 +4,6 @@ export const navLinks = [
   { to: "/shop", label: "Shop" },
   { to: "/our-story", label: "Our Story" },
   { to: "/crew", label: "Our Crew" },
-  { to: "/how-its-made", label: "How It's Made" },
   { to: "/b2b", label: "B2B" },
 ] as const;
 

@@ -14,7 +14,6 @@ import { Route as B2bRouteImport } from './routes/b2b'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CrewRouteImport } from './routes/crew'
 import { Route as FaqRouteImport } from './routes/faq'
-import { Route as HowItsMadeRouteImport } from './routes/how-its-made'
 import { Route as ImprintRouteImport } from './routes/imprint'
 import { Route as OurStoryRouteImport } from './routes/our-story'
 import { Route as PressRouteImport } from './routes/press'
@@ -47,11 +46,6 @@ const CrewRoute = CrewRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HowItsMadeRoute = HowItsMadeRouteImport.update({
-  id: '/how-its-made',
-  path: '/how-its-made',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImprintRoute = ImprintRouteImport.update({
@@ -101,7 +95,6 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/crew': typeof CrewRoute
   '/faq': typeof FaqRoute
-  '/how-its-made': typeof HowItsMadeRoute
   '/imprint': typeof ImprintRoute
   '/our-story': typeof OurStoryRoute
   '/press': typeof PressRoute
@@ -117,7 +110,6 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/crew': typeof CrewRoute
   '/faq': typeof FaqRoute
-  '/how-its-made': typeof HowItsMadeRoute
   '/imprint': typeof ImprintRoute
   '/our-story': typeof OurStoryRoute
   '/press': typeof PressRoute
@@ -134,7 +126,6 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/crew': typeof CrewRoute
   '/faq': typeof FaqRoute
-  '/how-its-made': typeof HowItsMadeRoute
   '/imprint': typeof ImprintRoute
   '/our-story': typeof OurStoryRoute
   '/press': typeof PressRoute
@@ -152,7 +143,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/crew'
     | '/faq'
-    | '/how-its-made'
     | '/imprint'
     | '/our-story'
     | '/press'
@@ -168,7 +158,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/crew'
     | '/faq'
-    | '/how-its-made'
     | '/imprint'
     | '/our-story'
     | '/press'
@@ -184,7 +173,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/crew'
     | '/faq'
-    | '/how-its-made'
     | '/imprint'
     | '/our-story'
     | '/press'
@@ -201,7 +189,6 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CrewRoute: typeof CrewRoute
   FaqRoute: typeof FaqRoute
-  HowItsMadeRoute: typeof HowItsMadeRoute
   ImprintRoute: typeof ImprintRoute
   OurStoryRoute: typeof OurStoryRoute
   PressRoute: typeof PressRoute
@@ -247,13 +234,6 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/how-its-made': {
-      id: '/how-its-made'
-      path: '/how-its-made'
-      fullPath: '/how-its-made'
-      preLoaderRoute: typeof HowItsMadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/imprint': {
@@ -321,7 +301,6 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CrewRoute: CrewRoute,
   FaqRoute: FaqRoute,
-  HowItsMadeRoute: HowItsMadeRoute,
   ImprintRoute: ImprintRoute,
   OurStoryRoute: OurStoryRoute,
   PressRoute: PressRoute,

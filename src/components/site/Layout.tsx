@@ -115,8 +115,8 @@ export function AgeGate() {
 }
 
 const footerCols = [
-  { title: "Shop", links: [{ to: "/shop", label: "All products" }, { to: "/how-its-made", label: "Our Cider" }, { to: "/b2b", label: "Wholesale" }] },
-  { title: "Learn", links: [{ to: "/our-story", label: "Our Story" }, { to: "/how-its-made", label: "How It's Made" }, { to: "/crew", label: "Crew" }] },
+  { title: "Shop", links: [{ to: "/shop", label: "All products" }, { to: "/b2b", label: "Wholesale" }] },
+  { title: "Learn", links: [{ to: "/our-story", label: "Our Story" }, { to: "/crew", label: "Crew" }] },
   { title: "Help", links: [{ to: "/faq", label: "FAQ" }, { to: "/contact", label: "Contact" }, { to: "/shipping", label: "Shipping" }] },
   { title: "More", links: [{ to: "/b2b", label: "B2B" }, { to: "/press", label: "Press" }] },
 ] as const;

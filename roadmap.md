@@ -1,4 +1,6 @@
 # Solenne retro restyle
+- [x] Remove the How It's Made page and all links to it; verify remaining navigation.
+- [x] Remove the page-to-page transition animation while preserving other motion.
 - [x] Keep decorative drawings off all text; place them over photos or clear colored areas and verify mobile/desktop.
 - [x] Center and enlarge GOOD VIBES ONLY in the mobile homepage hero.
 - [x] Add suitable photos from Archiv_2.zip to centralized slots and relevant pages; verify responsive layouts.

@@ -37,7 +37,7 @@ function Home() {
  <section className="slant-bottom relative grid bg-yellow text-navy md:grid-cols-2">
  <div className="flex flex-col items-end justify-center px-6 py-16 text-right md:px-14 md:py-24"><Reveal className="flex flex-col items-end">
  <Words className="display-xl text-white" text="What is|Solenne?" /><p className="mt-8 max-w-md text-lg uppercase">{retroCopy.what}</p>
- <Link to="/how-its-made" className={btnClass("navy", "mt-8")}>How it's made</Link></Reveal></div>
+ </Reveal></div>
  <div className="split-photo film-photo relative min-h-[420px]"><img src={img["apple-pour-yellow-closeup"]} alt="Solenne cider pouring from a can against a yellow background" className="h-full w-full object-cover" /></div>
  <Doodles items={doodlePlacements.homeWhat} />
  </section>

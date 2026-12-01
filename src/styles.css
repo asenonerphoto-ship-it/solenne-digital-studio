@@ -237,13 +237,6 @@
 .words .w > span { display: inline-block; transform: translateY(105%); transition: transform var(--dur-slow) var(--ease-out); transition-delay: calc(var(--i) * 70ms + var(--m-delay, 0ms)); }
 .words[data-in="true"] .w > span { transform: none; }
 
-/* Page transitions */
-.page-enter { animation: page-in var(--dur-base) var(--ease-out) both; }
-@keyframes page-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.wave-wipe { position: fixed; inset: 0; z-index: 35; pointer-events: none; color: var(--cream); animation: wipe-up var(--dur-base) var(--ease-in-out) forwards; }
-.wave-wipe svg { position: absolute; left: 0; width: 100%; height: 100%; }
-@keyframes wipe-up { 0% { transform: translateY(100%); } 45% { transform: translateY(0); } 100% { transform: translateY(-110%); } }
-
 /* Hero Ken Burns */
 .ken-burns { animation: ken-burns 12s var(--ease-in-out) infinite alternate; transform-origin: 50% 60%; }
 @keyframes ken-burns { from { transform: scale(1); } to { transform: scale(1.06); } }
@@ -330,8 +323,7 @@ input:focus, textarea:focus, select:focus { box-shadow: 0 0 0 4px color-mix(in o
 
 @media (prefers-reduced-motion: reduce) {
   [data-m], .words .w > span { opacity: 1 !important; transform: none !important; clip-path: none !important; animation: none !important; transition: opacity 300ms ease !important; }
-  .page-enter { animation: fade-swap 200ms ease both; }
-  .wave-wipe, .ken-burns, .float-y, .menu-wave, .menu-item, .gate-in > *, .cart-bounce, .select-pop, .check-burst, .check-burst::after, .lightbox-in img { animation: none !important; }
+  .ken-burns, .float-y, .menu-wave, .menu-item, .gate-in > *, .cart-bounce, .select-pop, .check-burst, .check-burst::after, .lightbox-in img { animation: none !important; }
   .gate-out { animation: fade-out 200ms ease forwards; }
   .line-draw path { stroke-dashoffset: 0; transition: none; }
   .badge-pop { transform: none; opacity: 1; }
