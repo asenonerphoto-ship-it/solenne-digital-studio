@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Mountain, Sparkles, Sun } from "lucide-react";
 import { img } from "@/lib/images";
@@ -9,17 +10,15 @@ import { Doodles } from "@/components/site/doodles";
 import { doodlePlacements } from "@/data/doodles";
 
 export const Route = createFileRoute("/our-story")({
-  head: () => ({
-    meta: [
-      { title: "Our Story — Solenne Hard Cider" },
-      { name: "description", content: "Two friends, a trip to Osaka and the apple valleys of South Tyrol. The story behind Solenne." },
-      { property: "og:title", content: "Our Story — Solenne" },
-      { property: "og:description", content: "From Osaka to South Tyrol: how Solenne began." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      ...(img["peach-tray-cans"].startsWith("https://") ? [{ property: "og:image", content: img["peach-tray-cans"] }, { name: "twitter:image", content: img["peach-tray-cans"] }] : []),
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/our-story",
+      title: "Our Story — Solenne Hard Cider",
+      description: "Two friends, a trip to Osaka and the apple valleys of South Tyrol. The story behind Solenne.",
+      ogTitle: "Our Story — Solenne",
+      ogDescription: "From Osaka to South Tyrol: how Solenne began.",
+      image: img["peach-tray-cans"],
+    }),
   component: Story,
 });
 

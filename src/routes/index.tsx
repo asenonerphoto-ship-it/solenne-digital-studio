@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { img } from "@/lib/images";
 import { products } from "@/data/products";
@@ -8,14 +9,14 @@ import { PhotoHero, PhotoBand, TiltPhoto, SectionLabel } from "@/components/site
 import { Marquee, ProductCard, Reveal, Slider, Words, slideClass, btnClass } from "@/components/site/ui";
 
 export const Route = createFileRoute("/")({
- head: () => ({ meta: [
- { title: "Solenne — Original Hard Cider. Good vibes only." },
- { name: "description", content: "Italian hard cider from South Tyrol. Crispy Apple and White Peach in 330 ml cans, 5.1% ABV." },
- { property: "og:title", content: "Solenne — Original Hard Cider" },
- { property: "og:description", content: "Italian hard cider from South Tyrol. Life is good!" },
- { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
- ...(img["hero-hat-can-sky"].startsWith("https://") ? [{ property: "og:image", content: img["hero-hat-can-sky"] }, { name: "twitter:image", content: img["hero-hat-can-sky"] }] : []),
- ] }), component: Home,
+ head: () => pageHead({
+  path: "/",
+  title: "Solenne — Original Hard Cider. Good vibes only.",
+  description: "Italian hard cider from South Tyrol. Crispy Apple and White Peach in 330 ml cans, 5.1% ABV.",
+  ogTitle: "Solenne — Original Hard Cider",
+  ogDescription: "Italian hard cider from South Tyrol. Life is good!",
+  image: img["hero-hat-can-sky"],
+ }), component: Home,
 });
 function Home() {
  return <>

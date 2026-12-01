@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
+import { useEffect, useLayoutEffect, type RefObject } from "react";
 
 /** Motion layer helpers. Timing/easing tokens live in src/styles.css (--ease-*, --dur-*). */
 
@@ -65,33 +65,6 @@ export function useAutoReveal(ref: RefObject<HTMLElement | null>, key: string) {
     marked.forEach((el) => io.observe(el));
     return () => marked.forEach((el) => io.unobserve(el));
   }, [key]);
-}
-
-/** Calls cb with scroll progress (0..1) of an element passing through the viewport. rAF-throttled. */
-export function useScrollProgress(ref: RefObject<HTMLElement | SVGElement | null>, cb: (p: number) => void, offset = 0.5) {
-  const cbRef = useRef(cb);
-  cbRef.current = cb;
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (prefersReducedMotion()) { cbRef.current(1); return; }
-    let raf = 0;
-    let active = false;
-    const run = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const p = (vh * offset - r.top) / Math.max(1, r.height);
-      cbRef.current(Math.min(1, Math.max(0, p)));
-    };
-    const onScroll = () => { if (active && !raf) raf = requestAnimationFrame(run); };
-    const io = new IntersectionObserver(([e]) => { active = !!e?.isIntersecting; if (active) onScroll(); });
-    io.observe(el);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    run();
-    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
-  }, [ref, offset]);
 }
 
 /** Pauses CSS animations inside an element when it is offscreen. */

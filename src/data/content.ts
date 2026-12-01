@@ -1,12 +1,3 @@
-import { img } from "@/lib/images";
-
-export const navLinks = [
-  { to: "/shop", label: "Shop" },
-  { to: "/our-story", label: "Our Story" },
-  { to: "/crew", label: "Our Crew" },
-  { to: "/b2b", label: "B2B" },
-] as const;
-
 export const storyTimeline = [
   { title: "The idea", text: "A trip to Osaka. Vending machines full of colorful cans. One question: why not cider?" },
   { title: "Finding the apples", text: "Back home in South Tyrol, we walked the orchards and met the growers." },
@@ -15,13 +6,6 @@ export const storyTimeline = [
   { title: "Launch", text: "From the valley to the Dolomites, bars and festivals. Hello, Solenne." },
 ];
 
-export const madeSteps = [
-  { title: "Apples & fruit", text: "Hand-picked apples from South Tyrol's growing region, where alpine sun meets cool nights.", src: img["apple-fruit-closeup"] },
-  { title: "Pressing", text: "The fruit is washed and gently pressed into fresh, cloudy juice within hours of picking.", src: img.peachPeaches },
-  { title: "Fermentation", text: "Slow, cool fermentation keeps the fruit bright and the finish crisp.", src: img.appleGarden },
-  { title: "Canning", text: "Lightly carbonated and sealed in 330 ml aluminium cans to lock in the sparkle.", src: img.toast },
-  { title: "Quality control", text: "Every batch is tasted and tested before it leaves the cellar. No shortcuts.", src: img["apple-can-yellow-sleeve"] },
-];
 
 export const b2bSteps = [
   { title: "Inquiry", text: "Tell us about your venue using the form below." },

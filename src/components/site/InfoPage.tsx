@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import type { ReactNode } from "react";
 
 export function InfoPage({ title, children }: { title: string; children: ReactNode }) {
@@ -11,13 +12,5 @@ export function InfoPage({ title, children }: { title: string; children: ReactNo
   );
 }
 
-export const infoHead = (title: string, description: string) => () => ({
-  meta: [
-    { title: `${title} — Solenne` },
-    { name: "description", content: description },
-    { property: "og:title", content: `${title} — Solenne` },
-    { property: "og:description", content: description },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ],
-});
+export const infoHead = (path: string, title: string, description: string) => () =>
+  pageHead({ path, title: `${title} — Solenne`, description });

@@ -15,7 +15,9 @@ import { useAutoReveal } from "@/lib/motion";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ShopifyProvider } from "@/lib/shopify";
-import { AgeGate, Footer, Header } from "@/components/site/Layout";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { AgeGate } from "@/components/layout/AgeGate";
 
 function NotFoundComponent() {
   return (
@@ -112,14 +114,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <ShopifyProvider>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-cream focus:px-4 focus:py-2 focus:text-navy">
-          Skip to content
-        </a>
-        <Header />
-        <main id="main" className="overflow-x-clip">
+        <a href="#main" className="skip-link">Skip to content</a>
+        <SiteHeader />
+        <main id="main" className="site-main">
           <RouteContent />
         </main>
-        <Footer />
+        <SiteFooter />
         <AgeGate />
       </ShopifyProvider>
     </QueryClientProvider>
@@ -143,8 +143,8 @@ function RouteContent() {
     return () => document.removeEventListener("pointerover", onMove);
   }, []);
   return (
-      <div key={pathname} ref={ref}>
-        <Outlet />
-      </div>
+    <div key={pathname} ref={ref}>
+      <Outlet />
+    </div>
   );
 }

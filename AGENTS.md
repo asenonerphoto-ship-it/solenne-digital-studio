@@ -11,7 +11,10 @@
 
 - Site content (products, steps, FAQs) lives in src/data/*; pages read from there so copy is easy to edit.
 - Forms submit through src/lib/forms.ts `submitForm` stub; swap it for a backend call when one is connected.
-- Shared site UI lives in src/components/site (ui.tsx primitives, Layout.tsx header/footer/age gate).
+- Shared page chrome lives in src/components/layout (SiteHeader, MainNav, MobileMenu, SiteFooter, NewsletterForm, AgeGate, Logo); page building blocks stay in src/components/site; menu and footer links come from src/data/navigation.ts so navigation is edited in one place.
+- Every route builds its head() with pageHead (src/lib/seo.ts) so each page has its own title, description, og:url and canonical.
+- Styles: src/styles.css only holds the Tailwind bridge (@theme, @utility) and imports plain CSS from src/styles/ (tokens, base, components, motion, layout, retro); new layout styling goes in semantic classes there, not utility strings. Import order matters: layout and retro override motion.
+- No unused UI kit: shadcn components were removed; add only what a page actually uses.
 
 - External Shopify embeds use a browser-only SDK provider with one shared Shopify cart; product selections come from src/config/shopify.ts so placeholders never make store requests.
 - Reusable product cards read primary and alternate imagery from the product catalog; touch state and desktop hover remain local presentation only.

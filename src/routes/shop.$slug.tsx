@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Check, Gift, Leaf, MapPin, X } from "lucide-react";
 import { getProduct, products, type Product } from "@/data/products";
@@ -20,17 +21,14 @@ export const Route = createFileRoute("/shop/$slug")({
   head: ({ loaderData }) => {
     const p = loaderData ? getProduct(loaderData.slug) : undefined;
     if (!p) return { meta: [{ title: "Product not found — Solenne" }, { name: "robots", content: "noindex" }] };
-    return {
-      meta: [
-        { title: `${p.name} — Solenne` },
-        { name: "description", content: p.description },
-        { property: "og:title", content: `${p.name} — Solenne` },
-        { property: "og:description", content: p.short },
-        { property: "og:type", content: "product" },
-        { name: "twitter:card", content: "summary_large_image" },
-        ...(p.images[0].src.startsWith("https://") ? [{ property: "og:image", content: p.images[0].src }, { name: "twitter:image", content: p.images[0].src }] : []),
-      ],
-    };
+    return pageHead({
+      path: `/shop/${p.slug}`,
+      title: `${p.name} — Solenne`,
+      description: p.description,
+      ogDescription: p.short,
+      image: p.images[0].src,
+      type: "product",
+    });
   },
   component: ProductPage,
 });

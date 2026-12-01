@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { Download, Megaphone, Snowflake, Sparkles, TrendingUp } from "lucide-react";
 import { img } from "@/lib/images";
@@ -10,17 +11,15 @@ import { Doodles } from "@/components/site/doodles";
 import { doodlePlacements } from "@/data/doodles";
 
 export const Route = createFileRoute("/b2b")({
-  head: () => ({
-    meta: [
-      { title: "B2B & Wholesale — Solenne for Bars, Restaurants & Shops" },
-      { name: "description", content: "Stock Solenne hard cider in your bar, restaurant, hotel or shop. Request samples and wholesale prices." },
-      { property: "og:title", content: "Solenne Wholesale" },
-      { property: "og:description", content: "Solenne for your bar, restaurant & shop." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      ...(img["cans-ski-bucket"].startsWith("https://") ? [{ property: "og:image", content: img["cans-ski-bucket"] }, { name: "twitter:image", content: img["cans-ski-bucket"] }] : []),
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/b2b",
+      title: "B2B & Wholesale — Solenne for Bars, Restaurants & Shops",
+      description: "Stock Solenne hard cider in your bar, restaurant, hotel or shop. Request samples and wholesale prices.",
+      ogTitle: "Solenne Wholesale",
+      ogDescription: "Solenne for your bar, restaurant & shop.",
+      image: img["cans-ski-bucket"],
+    }),
   component: B2B,
 });
 

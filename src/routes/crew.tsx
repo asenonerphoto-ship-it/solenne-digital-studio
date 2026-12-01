@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { CalendarHeart, Percent, Rocket, Shirt } from "lucide-react";
 import { img } from "@/lib/images";
@@ -11,17 +12,15 @@ import { doodlePlacements } from "@/data/doodles";
 import { retroCopy } from "@/data/retro";
 
 export const Route = createFileRoute("/crew")({
-  head: () => ({
-    meta: [
-      { title: "Join the Solenne Crew" },
-      { name: "description", content: "Become a Solenne Seller or Face. Free merch, crew discounts, events and 20% commission." },
-      { property: "og:title", content: "Join the Solenne Crew" },
-      { property: "og:description", content: "Our community of friends who bring Solenne everywhere." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      ...(img["fleece-bar-cheers"].startsWith("https://") ? [{ property: "og:image", content: img["fleece-bar-cheers"] }, { name: "twitter:image", content: img["fleece-bar-cheers"] }] : []),
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/crew",
+      title: "Join the Solenne Crew",
+      description: "Become a Solenne Seller or Face. Free merch, crew discounts, events and 20% commission.",
+      ogTitle: "Join the Solenne Crew",
+      ogDescription: "Our community of friends who bring Solenne everywhere.",
+      image: img["fleece-bar-cheers"],
+    }),
   component: Crew,
 });
 

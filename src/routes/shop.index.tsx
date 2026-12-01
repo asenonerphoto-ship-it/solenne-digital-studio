@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { products } from "@/data/products";
 import { img } from "@/lib/images";
@@ -6,12 +7,14 @@ import { PhotoHero, SectionLabel } from "@/components/site/Retro";
 import { Doodles } from "@/components/site/doodles";
 import { doodlePlacements } from "@/data/doodles";
 export const Route = createFileRoute("/shop/")({
- head: () => ({meta: [
- { title: "Shop — Solenne Hard Cider & Merch" }, { name: "description", content: "Shop Solenne Crispy Apple, White Peach, Mixed Packs and merch." },
- { property: "og:title", content: "Shop Solenne" }, { property: "og:description", content: "Hard cider and merch from South Tyrol." },
- { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
- ...(img["shop-fridge-navy-jacket"].startsWith("https://") ? [{property: "og:image", content: img["shop-fridge-navy-jacket"]}, {name: "twitter:image", content: img["shop-fridge-navy-jacket"]}] : []),
- ]}), component: Shop,
+ head: () => pageHead({
+  path: "/shop",
+  title: "Shop — Solenne Hard Cider & Merch",
+  description: "Shop Solenne Crispy Apple, White Peach, Mixed Packs and merch.",
+  ogTitle: "Shop Solenne",
+  ogDescription: "Hard cider and merch from South Tyrol.",
+  image: img["shop-fridge-navy-jacket"],
+ }), component: Shop,
 });
 function Shop() {
  return <>
