@@ -1,5 +1,3 @@
-import { useRef } from "react";
-import { usePauseOffscreen } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { FlowerEye } from "./doodles/FlowerEye";
 import { CanEye } from "./doodles/CanEye";
@@ -28,13 +26,11 @@ const shapes = { FlowerEye, CanEye, CloudSmile, Starburst, Sparkles, Squiggles, 
 export type DoodlePlacement = { shape: keyof typeof shapes; className: string; mobile?: boolean };
 
 export function Doodles({ items }: { items: readonly DoodlePlacement[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  usePauseOffscreen(ref);
   return (
-    <div ref={ref} className="doodle-layer pointer-events-none absolute inset-0 z-10 overflow-hidden" aria-hidden="true" data-m-skip>
+    <div className="doodle-layer pointer-events-none absolute inset-0 z-10 overflow-hidden" aria-hidden="true" data-m-skip>
       {items.map((item, i) => {
         const Shape = shapes[item.shape];
-        return <Shape key={i} className={cn("doodle absolute float-y text-navy", !item.mobile && "hidden md:block", item.className)} />;
+        return <Shape key={i} className={cn("doodle absolute text-navy", !item.mobile && "hidden md:block", item.className)} />;
       })}
     </div>
   );

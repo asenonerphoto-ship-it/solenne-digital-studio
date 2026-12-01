@@ -241,10 +241,7 @@
 .ken-burns { animation: ken-burns 12s var(--ease-in-out) infinite alternate; transform-origin: 50% 60%; }
 @keyframes ken-burns { from { transform: scale(1); } to { transform: scale(1.06); } }
 
-/* Floating doodles and accents */
-.float-y { animation: float-y 6s ease-in-out infinite; }
-@keyframes float-y { 0%, 100% { translate: 0 -10px; } 50% { translate: 0 10px; } }
-[data-paused="true"] .float-y, [data-paused="true"] .animate-marquee, [data-paused="true"] .ken-burns { animation-play-state: paused; }
+[data-paused="true"] .animate-marquee, [data-paused="true"] .ken-burns { animation-play-state: paused; }
 
 /* Timeline line draw */
 .line-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease-out); }
@@ -323,7 +320,7 @@ input:focus, textarea:focus, select:focus { box-shadow: 0 0 0 4px color-mix(in o
 
 @media (prefers-reduced-motion: reduce) {
   [data-m], .words .w > span { opacity: 1 !important; transform: none !important; clip-path: none !important; animation: none !important; transition: opacity 300ms ease !important; }
-  .ken-burns, .float-y, .menu-wave, .menu-item, .gate-in > *, .cart-bounce, .select-pop, .check-burst, .check-burst::after, .lightbox-in img { animation: none !important; }
+  .ken-burns, .menu-wave, .menu-item, .gate-in > *, .cart-bounce, .select-pop, .check-burst, .check-burst::after, .lightbox-in img { animation: none !important; }
   .gate-out { animation: fade-out 200ms ease forwards; }
   .line-draw path { stroke-dashoffset: 0; transition: none; }
   .badge-pop { transform: none; opacity: 1; }
@@ -377,8 +374,6 @@ section { position: relative; overflow-x: clip; }
 .retro-page h2:not(.words):not(.section-label) { display: inline-block; background: var(--navy); color: var(--yellow); padding: 12px 18px; }
 .retro-page .shadow-tilt { box-shadow: none; outline: 3px solid var(--navy); outline-offset: 10px; }
 .retro-page .rounded-\[var\(--radius-card\)\] { border-radius: 8px; }
-.doodle { animation-duration: 7s; }
-.doodle:nth-child(2n) { animation-delay: -3s; }
 .story-block { padding-block: 80px; }
 .story-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
 .story-founders > .story-split { margin-top: 48px; }
@@ -422,4 +417,3 @@ section { position: relative; overflow-x: clip; }
  .product-card [data-alternate="true"] .card-primary { opacity: 0; }
  .product-card [data-alternate="true"] .card-alternate { opacity: 1; }
 }
-@media (prefers-reduced-motion:reduce) { .doodle { animation: none !important; } }
