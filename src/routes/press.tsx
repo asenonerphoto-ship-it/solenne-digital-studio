@@ -1,12 +1,10 @@
+/** Press page (/press): text content comes from src/data/pages/info.ts. */
 import { createFileRoute } from "@tanstack/react-router";
-import { InfoPage, infoHead } from "@/components/site/InfoPage";
-
+import { InfoPageFromData, infoHead } from "@/components/shared/InfoPage";
+import { pressPage } from "@/data/pages/info";
 
 export const Route = createFileRoute("/press")({
-  head: infoHead("/press", "Press", "Press resources and media contact for Solenne."),
-  component: () => (
-    <InfoPage title="Press">
-      <p>Writing about Solenne? We would love to hear from you. Download our press kit or reach out to the team.</p><p><a className="underline" href="/downloads/solenne-press-kit-placeholder.pdf" download>Download press kit (placeholder)</a></p><p>Press contact: press@solenne.example (placeholder)</p>
-    </InfoPage>
-  ),
+  staticData: { sitemap: true },
+  head: infoHead(pressPage),
+  component: () => <InfoPageFromData page={pressPage} />,
 });

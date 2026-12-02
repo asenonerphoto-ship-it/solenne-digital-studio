@@ -1,3 +1,4 @@
+/** Brand script logo image (navy). */
 import { img } from "@/lib/images";
 
 export function Logo({ className = "" }: { className?: string }) {

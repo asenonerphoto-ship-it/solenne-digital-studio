@@ -1,7 +1,9 @@
+/** Footer newsletter signup with email validation and a success state. */
 import { useState, type FormEvent } from "react";
 import { Check } from "lucide-react";
 import { isEmail, submitForm } from "@/lib/forms";
-import { Button } from "@/components/site/ui";
+import { Button } from "@/components/shared";
+import { formCopy, newsletterCopy } from "@/data/site";
 
 export function NewsletterForm() {
   const [state, setState] = useState<"idle" | "error" | "sending" | "done">("idle");
@@ -17,18 +19,18 @@ export function NewsletterForm() {
     return (
       <p className="newsletter__done" role="status">
         <span className="check-burst newsletter__check"><Check className="check-draw icon-sm" /></span>
-        You're in! Check your inbox for your code.
+        {newsletterCopy.done}
       </p>
     );
   }
   return (
     <>
       <form onSubmit={onSubmit} noValidate className="newsletter__form">
-        <label htmlFor="nl-email" className="sr-only">Email address</label>
-        <input id="nl-email" name="email" type="email" placeholder="Your email address" className="newsletter__input" />
-        <Button variant="yellow" disabled={state === "sending"}>{state === "sending" ? "…" : "Subscribe"}</Button>
+        <label htmlFor="nl-email" className="sr-only">{newsletterCopy.label}</label>
+        <input id="nl-email" name="email" type="email" placeholder={newsletterCopy.placeholder} className="newsletter__input" />
+        <Button variant="yellow" disabled={state === "sending"}>{state === "sending" ? "…" : newsletterCopy.submit}</Button>
       </form>
-      {state === "error" && <p className="newsletter__error" role="alert">Please enter a valid email.</p>}
+      {state === "error" && <p className="newsletter__error" role="alert">{formCopy.invalidEmail}</p>}
     </>
   );
 }

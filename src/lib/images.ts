@@ -1,29 +1,13 @@
-// Brand photography (uploaded by Solenne, served from the CDN).
-import hero from "@/assets/hero.webp.asset.json";
-import homeSnowChair from "@/assets/home-snow-chair.png.asset.json";
-import appleApples from "@/assets/apple-apples.webp.asset.json";
-import applePool from "@/assets/apple-pool.webp.asset.json";
-import crispyAppleCard from "@/assets/crispy-apple-card.png.asset.json";
-import whitePeachCard from "@/assets/white-peach-card.png.asset.json";
-import appleGarden from "@/assets/apple-garden.webp.asset.json";
-import appleGreen from "@/assets/apple-green.webp.asset.json";
-import peachLime from "@/assets/peach-lime.webp.asset.json";
-import peachPeaches from "@/assets/peach-peaches.webp.asset.json";
+/** Single typed map of every photo on the site (CDN assets). Swap a file by changing its import here. */
 import peachTable from "@/assets/peach-table.webp.asset.json";
 import peachGarnish from "@/assets/peach-garnish.webp.asset.json";
-import pour from "@/assets/pour.webp.asset.json";
-import tray from "@/assets/tray.webp.asset.json";
 import hat from "@/assets/hat.webp.asset.json";
 import jacket from "@/assets/jacket.webp.asset.json";
 import canHand from "@/assets/can-hand.webp.asset.json";
 import fleeceWoman from "@/assets/fleece-woman.webp.asset.json";
 import fleeceFlat from "@/assets/fleece-flat.webp.asset.json";
 import fleeceDetail from "@/assets/fleece-detail.webp.asset.json";
-import fleeceCouple from "@/assets/fleece-couple.webp.asset.json";
 import fleeceChest from "@/assets/fleece-chest.webp.asset.json";
-import toast from "@/assets/toast.webp.asset.json";
-import press from "@/assets/press.webp.asset.json";
-import towelCan from "@/assets/towel-can.webp.asset.json";
 import pool from "@/assets/pool.webp.asset.json";
 import logo from "@/assets/logo-navy.png";
 
@@ -33,10 +17,7 @@ import retroApplePourGarden from "@/assets/retro-apple-pour-garden.jpg.asset.jso
 import retroAppleTealGlass from "@/assets/retro-apple-teal-glass.jpg.asset.json";
 import retroAppleTelephone from "@/assets/retro-apple-telephone.jpg.asset.json";
 import retroCheersPalms from "@/assets/retro-cheers-palms.jpg.asset.json";
-import retroContactSheet from "@/assets/retro-contact-sheet.jpg.asset.json";
 import retroCrewBarJacket from "@/assets/retro-crew-bar-jacket.jpg.asset.json";
-import retroCrewFlatlay1 from "@/assets/retro-crew-flatlay-1.jpg.asset.json";
-import retroCrewFlatlay2 from "@/assets/retro-crew-flatlay-2.jpg.asset.json";
 import retroDuoRadio from "@/assets/retro-duo-radio.jpg.asset.json";
 import retroFleeceSki from "@/assets/retro-fleece-ski.jpg.asset.json";
 import retroFounders from "@/assets/retro-founders.jpg.asset.json";
@@ -59,22 +40,17 @@ import crewTennis from "@/assets/additional-crew-tennis.jpg.asset.json";
 import appleSnackTable from "@/assets/additional-apple-snack-table.jpg.asset.json";
 import canSkyToast from "@/assets/additional-can-sky-toast.jpg.asset.json";
 import ciderCooler from "@/assets/additional-cider-cooler.jpg.asset.json";
-import crewFestival from "@/assets/additional-crew-festival.jpg.asset.json";
 import mountainFriends from "@/assets/additional-mountain-friends.jpg.asset.json";
 import alpinePicnic from "@/assets/additional-alpine-picnic.jpg.asset.json";
-import appleFruitTray from "@/assets/additional-apple-fruit-tray.jpg.asset.json";
 import appleLimeStillLife from "@/assets/additional-apple-lime-still-life.jpg.asset.json";
 import appleMirrorBlossoms from "@/assets/apple-mirror-blossoms.jpg.asset.json";
-import appleFruitCloseup from "@/assets/apple-fruit-closeup.jpg.asset.json";
 import appleThreeHands from "@/assets/apple-three-hands.jpg.asset.json";
 import appleCanBlueSky from "@/assets/apple-can-blue-sky.jpg.asset.json";
-import appleCanSunglasses from "@/assets/apple-can-sunglasses.jpg.asset.json";
 import appleHandCloseup from "@/assets/apple-hand-closeup.jpg.asset.json";
 import snowOrangeBeanieCan from "@/assets/snow-orange-beanie-can.jpg.asset.json";
 import snowOrangeGlassesCan from "@/assets/snow-orange-glasses-can.jpg.asset.json";
 import snowCanMountainToast from "@/assets/snow-can-mountain-toast.jpg.asset.json";
 import snowDeckchairToast from "@/assets/snow-deckchair-toast.jpg.asset.json";
-import appleCanYellowSleeve from "@/assets/apple-can-yellow-sleeve.jpg.asset.json";
 import crewGearFlatlayYellow from "@/assets/crew-gear-flatlay-yellow.jpg.asset.json";
 import snowMustardDeckchair from "@/assets/snow-mustard-deckchair.jpg.asset.json";
 import merchFoldedStack from "@/assets/merch-folded-stack.jpg.asset.json";
@@ -99,7 +75,6 @@ import appleSixCanCaddy from "@/assets/apple-six-can-caddy.jpg.asset.json";
 import appleTelephoneYellow from "@/assets/apple-telephone-yellow.jpg.asset.json";
 import appleHeadphonesYellow from "@/assets/apple-headphones-yellow.jpg.asset.json";
 import duoRadioYellow from "@/assets/duo-radio-yellow.jpg.asset.json";
-import appleGardenPour from "@/assets/apple-garden-pour.jpg.asset.json";
 import appleCanSnowSplash from "@/assets/apple-can-snow-splash.jpg.asset.json";
 
 export const img = {
@@ -112,22 +87,17 @@ export const img = {
   "apple-snack-table": appleSnackTable.url,
   "can-sky-toast": canSkyToast.url,
   "cider-cooler": ciderCooler.url,
-  "crew-festival": crewFestival.url,
   "mountain-friends": mountainFriends.url,
   "alpine-picnic": alpinePicnic.url,
-  "apple-fruit-tray": appleFruitTray.url,
   "apple-lime-still-life": appleLimeStillLife.url,
   "apple-mirror-blossoms": appleMirrorBlossoms.url,
-  "apple-fruit-closeup": appleFruitCloseup.url,
   "apple-three-hands": appleThreeHands.url,
   "apple-can-blue-sky": appleCanBlueSky.url,
-  "apple-can-sunglasses": appleCanSunglasses.url,
   "apple-hand-closeup": appleHandCloseup.url,
   "snow-orange-beanie-can": snowOrangeBeanieCan.url,
   "snow-orange-glasses-can": snowOrangeGlassesCan.url,
   "snow-can-mountain-toast": snowCanMountainToast.url,
   "snow-deckchair-toast": snowDeckchairToast.url,
-  "apple-can-yellow-sleeve": appleCanYellowSleeve.url,
   "crew-gear-flatlay-yellow": crewGearFlatlayYellow.url,
   "snow-mustard-deckchair": snowMustardDeckchair.url,
   "merch-folded-stack": merchFoldedStack.url,
@@ -152,38 +122,19 @@ export const img = {
   "apple-telephone-yellow": appleTelephoneYellow.url,
   "apple-headphones-yellow": appleHeadphonesYellow.url,
   "duo-radio-yellow": duoRadioYellow.url,
-  "apple-garden-pour": appleGardenPour.url,
   "apple-can-snow-splash": appleCanSnowSplash.url,
-  hero: hero.url,
-  homeSnowChair: homeSnowChair.url,
-  appleApples: appleApples.url,
-  applePool: applePool.url,
-  crispyAppleCard: crispyAppleCard.url,
-  whitePeachCard: whitePeachCard.url,
-  appleGarden: appleGarden.url,
-  appleGreen: appleGreen.url,
-  peachLime: peachLime.url,
-  peachPeaches: peachPeaches.url,
   peachTable: peachTable.url,
   peachGarnish: peachGarnish.url,
-  pour: pour.url,
-  tray: tray.url,
   hat: hat.url,
   jacket: jacket.url,
   canHand: canHand.url,
   fleeceWoman: fleeceWoman.url,
   fleeceFlat: fleeceFlat.url,
   fleeceDetail: fleeceDetail.url,
-  fleeceCouple: fleeceCouple.url,
   fleeceChest: fleeceChest.url,
-  toast: toast.url,
-  press: press.url,
-  towelCan: towelCan.url,
   founders: retroFounders.url,
   pool: pool.url,
   "hero-hat-can-sky": retroHeroHatCanSky.url,
-  "crew-flatlay-1": retroCrewFlatlay1.url,
-  "crew-flatlay-2": retroCrewFlatlay2.url,
   "merch-stack": retroMerchStack.url,
   "pour-can-tiles": retroPourCanTiles.url,
   "apple-telephone": retroAppleTelephone.url,

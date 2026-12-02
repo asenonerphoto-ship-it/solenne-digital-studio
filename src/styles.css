@@ -1,84 +1,8 @@
+/* Global stylesheet entry: Tailwind plus the project CSS files, in cascade order. */
 @import "tailwindcss" source(none);
 @source "../src";
 
-/* Plain CSS, organised by concern */
 @import "./styles/tokens.css";
 @import "./styles/base.css";
+@import "./styles/animations.css";
 @import "./styles/components.css";
-@import "./styles/motion.css";
-@import "./styles/layout.css";
-@import "./styles/retro.css";
-
-@custom-variant dark (&:is(.dark *));
-
-/* Tailwind bridge: exposes tokens to the remaining utility classes */
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-  --radius-card: 1.5rem;
-
-  --font-display: "Archivo Black", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Josefin Sans", "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "DM Serif Display", Georgia, serif;
-
-  --color-yellow: var(--yellow);
-  --color-white: var(--white);
-  --color-cream: var(--cream);
-  --color-navy: var(--navy);
-  --color-paper: var(--paper);
-
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-
-  --animate-marquee: marquee 40s linear infinite;
-}
-
-@utility display-xl {
-  font-size: 3rem;
-  line-height: 1.05;
-  @media (min-width: 768px) { font-size: 5rem; }
-  @media (min-width: 1280px) { font-size: 7.5rem; }
-}
-@utility display-lg {
-  font-size: 2.25rem;
-  line-height: 1.05;
-  @media (min-width: 768px) { font-size: 3.5rem; }
-  @media (min-width: 1280px) { font-size: 5rem; }
-}
-@utility display-md {
-  font-size: 2rem;
-  @media (min-width: 768px) { font-size: 3rem; }
-  @media (min-width: 1280px) { font-size: 4rem; }
-  line-height: 1;
-}
-@utility eyebrow {
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0;
-  font-family: var(--font-display);
-  font-size: 0.875rem;
-}
-@utility shadow-tilt {
-  outline: 3px solid var(--navy);
-  outline-offset: 10px;
-}
-@utility no-scrollbar {
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}

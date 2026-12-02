@@ -28,3 +28,40 @@
     outline-offset: 3px;
   }
 }
+
+/* Typography and helper utilities usable as classes (display-xl, eyebrow, no-scrollbar, ...) */
+@utility display-xl {
+  font-size: 3rem;
+  line-height: 1.05;
+  @media (min-width: 768px) { font-size: 5rem; }
+  @media (min-width: 1280px) { font-size: 7.5rem; }
+}
+@utility display-lg {
+  font-size: 2.25rem;
+  line-height: 1.05;
+  @media (min-width: 768px) { font-size: 3.5rem; }
+  @media (min-width: 1280px) { font-size: 5rem; }
+}
+@utility display-md {
+  font-size: 2rem;
+  @media (min-width: 768px) { font-size: 3rem; }
+  @media (min-width: 1280px) { font-size: 4rem; }
+  line-height: 1;
+}
+@utility eyebrow {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+}
+@utility shadow-tilt {
+  outline: 3px solid var(--navy);
+  outline-offset: 10px;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

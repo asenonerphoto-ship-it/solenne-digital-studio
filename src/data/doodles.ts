@@ -1,4 +1,5 @@
-import type { DoodlePlacement } from "@/components/site/doodles";
+/** Doodle placements per page section (position, size, rotation; mobile: true keeps it on phones). */
+import type { DoodlePlacement } from "@/components/doodles/Doodles";
 
 // Each named section owns movable size, rotation and placement classes.
 export const doodlePlacements = {

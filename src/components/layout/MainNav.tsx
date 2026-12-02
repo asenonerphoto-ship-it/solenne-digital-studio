@@ -1,7 +1,8 @@
+/** Desktop navigation in the header (hidden below 1280px). */
 import { Link } from "@tanstack/react-router";
 import { navLinks } from "@/data/navigation";
 
-/** Desktop navigation in the header (hidden below 1280px). */
+
 export function MainNav() {
   return (
     <nav className="main-nav" aria-label="Main">

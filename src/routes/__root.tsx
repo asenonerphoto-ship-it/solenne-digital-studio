@@ -1,72 +1,19 @@
+/** Root layout: document shell, global head tags, header, footer, age gate and per-route scroll reveals. */
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  Outlet,
-  Link,
-  createRootRouteWithContext,
-  useRouter,
-  useRouterState,
-  HeadContent,
-  Scripts,
-  type ErrorComponentProps,
-} from "@tanstack/react-router";
+import { Outlet, createRootRouteWithContext, useRouterState, HeadContent, Scripts } from "@tanstack/react-router";
 import { useEffect, useRef, type ReactNode } from "react";
-import { useAutoReveal } from "@/lib/motion";
+import { useAutoReveal } from "@/hooks/use-motion";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ShopifyProvider } from "@/lib/shopify";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SiteFooter } from "@/components/layout/SiteFooter";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 import { AgeGate } from "@/components/layout/AgeGate";
-
-function NotFoundComponent() {
-  return (
-    <div className="flex min-h-[70vh] items-center justify-center bg-yellow px-4 text-cream">
-      <div className="max-w-md text-center">
-        <h1 className="display-xl">404</h1>
-        <p className="mt-4 text-lg">This page went to the mountains and never came back.</p>
-        <div className="mt-8">
-          <Link to="/" className="inline-flex rounded-full bg-cream px-7 py-3.5 text-sm font-semibold uppercase text-navy">
-            Go home
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ErrorComponent({ error, reset }: ErrorComponentProps) {
-  console.error(error);
-  const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">This page didn't load</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Something went wrong on our end. You can try refreshing or head back home.</p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-          >
-            Try again
-          </button>
-          <a href="/" className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground">
-            Go home
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-}
+import { NotFoundPage } from "@/components/layout/NotFoundPage";
+import { ErrorPage } from "@/components/layout/ErrorPage";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -90,8 +37,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   }),
   shellComponent: RootShell,
   component: RootComponent,
-  notFoundComponent: NotFoundComponent,
-  errorComponent: ErrorComponent,
+  notFoundComponent: NotFoundPage,
+  errorComponent: ErrorPage,
 });
 
 function RootShell({ children }: { children: ReactNode }) {
@@ -115,11 +62,11 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <ShopifyProvider>
         <a href="#main" className="skip-link">Skip to content</a>
-        <SiteHeader />
+        <Header />
         <main id="main" className="site-main">
           <RouteContent />
         </main>
-        <SiteFooter />
+        <Footer />
         <AgeGate />
       </ShopifyProvider>
     </QueryClientProvider>

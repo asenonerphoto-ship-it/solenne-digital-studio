@@ -1,12 +1,14 @@
+/** FAQ page (/faq): questions and answers from src/data/pages/info.ts. */
 import { createFileRoute } from "@tanstack/react-router";
-import { InfoPage, infoHead } from "@/components/site/InfoPage";
-import { Accordion } from "@/components/site/ui";
-import { faqs } from "@/data/content";
+import { InfoPage, infoHead } from "@/components/shared/InfoPage";
+import { Accordion } from "@/components/shared";
+import { faqPage, faqs } from "@/data/pages/info";
 
 export const Route = createFileRoute("/faq")({
-  head: infoHead("/faq", "FAQ", "Answers to common questions about Solenne hard cider."),
+  staticData: { sitemap: true },
+  head: infoHead(faqPage),
   component: () => (
-    <InfoPage title="FAQ">
+    <InfoPage title={faqPage.title}>
       <Accordion items={faqs} />
     </InfoPage>
   ),

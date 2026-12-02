@@ -1,10 +1,11 @@
+/** Full-screen yellow menu for phones and tablets. */
 import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { navLinks } from "@/data/navigation";
 import { Logo } from "./Logo";
+import { menuCopy } from "@/data/site";
 
-/** Full-screen yellow menu for phones and tablets. */
 export function MobileMenu({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     document.body.style.overflow = "hidden";
@@ -25,7 +26,7 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
           ))}
         </ul>
       </nav>
-      <p className="mobile-menu__tagline menu-item" style={{ ["--i" as string]: navLinks.length }}>Life is good!</p>
+      <p className="mobile-menu__tagline menu-item" style={{ ["--i" as string]: navLinks.length }}>{menuCopy.tagline}</p>
     </div>
   );
 }

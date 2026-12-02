@@ -1,3 +1,4 @@
+/** Product catalog: ciders and merch with copy, photos, sizes and taste profile. */
 import { img } from "@/lib/images";
 
 export type Category = "cider" | "merch";
@@ -175,3 +176,4 @@ export const products: Product[] = [
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 
+export const productsIn = (category: Category) => products.filter((p) => p.category === category);
